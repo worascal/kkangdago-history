@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- kk-meme-text v2 2026-12-26 -->
 <html lang="ko">
 <head>
 <meta name="naver-site-verification" content="532680b02f0e82c32dfa8cf8186c698a57531019" />
@@ -219,6 +220,8 @@
   }
   .celebrate .trophy{font-size:60px; line-height:1}
   .celebrate h2{font-family:"Jua",sans-serif; font-weight:400; font-size:34px; margin:12px 0 8px}
+  /* kk-meme-text v2 (text only, no voice) */
+  .celebrate .meme-big{font-family:"Jua",sans-serif; font-size:48px; line-height:1.15; color:var(--accent); margin:10px 0 0}
   .celebrate p{color:var(--sub); font-weight:600; line-height:1.65; margin:0 0 20px}
   .celebrate .row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
   .celebrate button{border-radius:16px; padding:12px 22px; font-family:"Jua",sans-serif; font-size:19px; border:0}
@@ -626,6 +629,7 @@ thead tr:first-child th:first-child{background:var(--accent);color:#fff}
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="celebTitle">
   <div class="celebrate">
     <div class="trophy" aria-hidden="true">🏆</div>
+    <div class="meme-big">줴줴이야~</div>
     <h2 id="celebTitle">10연속 성공!</h2>
     <p id="celebText"></p>
     <div class="row">
@@ -800,7 +804,7 @@ function onCorrect(){
 function onWrong(timeout){
   state.streak=0;updateStats();soundBad();
   var c=$("qCard");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");
-  $("fbMsg").textContent=timeout?"시간이 다 됐어요":"아쉬워요";$("fbMsg").className="msg bad";
+  $("fbMsg").textContent=timeout?"시간이 다 됐어요 L을 가져가~~ 줴줴이야~":"아쉬워요 L을 가져가~~ 줴줴이야~";$("fbMsg").className="msg bad";
   $("fbDetail").innerHTML="정답은 <b>"+state.current.correct+"</b>이에요."+(state.current.explain?"<br />"+state.current.explain:"")+"<br />연속 기록은 처음부터 다시 시작해요.";
   $("hintBtn").style.display="none";$("hintText").textContent="";
   $("fbAction").innerHTML='<button type="button" class="next-btn" id="nextBtn">다음 문제 →</button>';
