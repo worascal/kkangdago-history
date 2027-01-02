@@ -687,8 +687,6 @@ body{background-color:#fffaf1}
       <div class="detail" id="fbDetail"></div>
       <div id="fbAction"></div>
       <div id="hintArea">
-        <button class="hint-btn" id="hintBtn" type="button">힌트 보기 · 득점 1/2</button>
-        <div class="hint-text" id="hintText"></div>
       </div>
     </div>
   </section>
@@ -910,7 +908,7 @@ function nextProblem(){
   $("qSub").textContent=q.sub||"";
   $("qExtra").innerHTML=q.extra||"";
   $("fbMsg").textContent="";$("fbMsg").className="msg";$("fbDetail").innerHTML="";$("fbAction").innerHTML="";
-  $("hintText").textContent="";state.hintUsed=false;$("hintBtn").style.display="";
+  
   var opts=shuffle([q.correct].concat(q.wrong.filter(function(w,i,a){return w!==q.correct&&a.indexOf(w)===i;})));/*kk-choice-dedupe*/
   var long=opts.some(function(o){return String(o).length>16;});
   var box=$("choices");box.className="choices"+(long?" long":"");
@@ -947,12 +945,12 @@ function onCorrect(){
   state.correct++;state.streak++;
   if(window.kkCoinEarn)window.kkCoinEarn(1+(state.streak%3===0?2:0)+(state.total>=10&&state.correct>=10?10:0));
   var ratio=state.timeLimit===0?0:Math.max(0,Math.min(1,(state.deadline-Date.now())/((state.effLimit||state.timeLimit)*1000)));var speedBonus=Math.round(900*ratio*ratio);var streakBonus=(state.streak-1)*10;var gained=100+speedBonus+streakBonus;/*kk-bigscore*/var extra=state.streak%3===0?" 3연속 보너스 코인!":"";if(state.streak%3===0&&state.streak<10){gained+=50;extra+=" 3연속 보너스 +50점!";}
-  if(state.hintUsed){gained=Math.round(gained/2);extra+=" 힌트 사용으로 득점 1/2!";}/*kk-hint-half*/state.score+=gained;updateStats();soundGood();
+  state.score+=gained;updateStats();soundGood();
   var c=$("qCard");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");
-  $("fbMsg").textContent=pick(["정답이에요!","맞혔어요!","완벽해요!","그렇죠!","멋져요!"])+" +"+gained+"점 (기본 100 + 속도 보너스 "+speedBonus+(streakBonus?" + 연속 "+streakBonus:"")+")"+(state.hintUsed?" · 힌트 득점 1/2":"")+" · 지금 "+state.score+"점";
+  $("fbMsg").textContent=pick(["정답이에요!","맞혔어요!","완벽해요!","그렇죠!","멋져요!"])+" +"+gained+"점 (기본 100 + 속도 보너스 "+speedBonus+(streakBonus?" + 연속 "+streakBonus:"")+")"+" · 지금 "+state.score+"점";
   $("fbMsg").className="msg good";
   $("fbDetail").innerHTML=(state.current.explain?state.current.explain+"<br />":"")+(state.total>=10?"10문제 완료!":"연속 <b>"+state.streak+"문제</b>째 맞히는 중이에요."+extra);
-  $("hintBtn").style.display="none";$("hintText").textContent="";
+  
   if(state.total>=10)setTimeout(celebrate,900);else setTimeout(nextProblem,1500);
 }
 function onWrong(timeout){
@@ -960,7 +958,7 @@ function onWrong(timeout){
   var c=$("qCard");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");
   $("fbMsg").textContent=timeout?"시간이 다 됐어요 L을 가져가~~ 줴줴이야~":"아쉬워요 L을 가져가~~ 줴줴이야~";$("fbMsg").className="msg bad";
   $("fbDetail").innerHTML="정답은 <b>"+state.current.correct+"</b>이에요."+(state.current.explain?"<br />"+state.current.explain:"")+"<br />점수는 그대로예요. 다음 문제로 이어져요.";
-  $("hintBtn").style.display="none";$("hintText").textContent="";
+  
   $("fbAction").innerHTML='<button type="button" class="next-btn" id="nextBtn">'+(state.total>=10?"결과 보기":"다음 문제 →")+'</button>';
   $("nextBtn").addEventListener("click",function(){if(state.total>=10)celebrate();else nextProblem();});$("nextBtn").focus();
 }
@@ -982,7 +980,6 @@ function celebrate(){
 $("backBtn").addEventListener("click",goHome);
 $("changeBtn").addEventListener("click",goHome);
 $("againBtn").addEventListener("click",function(){$("overlay").classList.remove("on");state.streak=0;state.score=0;state.correct=0;state.total=0;updateStats();nextProblem();});
-$("hintBtn").addEventListener("click",function(){state.hintUsed=true;if(state.current)$("hintText").textContent=state.current.hint||"시대와 분야를 떠올려보세요.";});
 $("soundBtn").addEventListener("click",function(){state.sound=!state.sound;this.textContent=state.sound?"🔊":"🔇";});
 Array.prototype.forEach.call(document.querySelectorAll(".timer-seg button"),function(b){
   b.addEventListener("click",function(){
@@ -1803,5 +1800,6 @@ body.kk-scroll-lock{overflow:hidden!important;overscroll-behavior:none;position:
   .q-text.xxlong{font-size:clamp(16px,4.1vw,21px)!important;line-height:1.58!important}
 }
 </style>
+<!--kk-hint-remove 2027-01-02: 힌트 제거-->
 </body>
 </html>
